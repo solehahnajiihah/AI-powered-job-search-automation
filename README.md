@@ -23,29 +23,15 @@ Searching across several job categories can produce repeated listings and many r
 
 This is a personal job-search assistant. It does not submit applications or make hiring decisions.
 
-## Workflow
+## Flowchart
 
-```mermaid
-flowchart TD
-    A[Daily schedule] --> B[Read résumé from Google Docs]
-    B --> C[Read matched and rejected job IDs]
-    C --> D[Load JobStreet search URLs]
-    D --> E[Firecrawl: scrape search pages]
-    E --> F[OpenAI: extract job records]
-    F --> G[Remove duplicates and incomplete records]
-    G --> H{Already in either sheet?}
-    H -->|Yes| I[Skip]
-    H -->|No| J[Process one job at a time]
-    J --> K[Wait 2 seconds]
-    K --> L[Firecrawl: scrape job description]
-    L --> M[OpenAI: compare job with résumé]
-    M --> N[Validate JSON and format result]
-    N --> O{Rating greater than 3?}
-    O -->|Yes| P[Append to MatchedJobs]
-    O -->|No or null| Q[Append to RejectedJobs]
-    P --> J
-    Q --> J
-```
+<img width="800" height="1000" alt="image" src="https://github.com/user-attachments/assets/e4b28a6d-516a-45de-b6cd-6b89340997ff" />
+
+
+## n8n Workflow
+
+<img width="649" height="322" alt="image" src="https://github.com/user-attachments/assets/e5f5e463-e162-49b0-9090-208103d8e232" />
+
 
 ## Get started
 
