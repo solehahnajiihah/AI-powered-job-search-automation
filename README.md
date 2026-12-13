@@ -36,14 +36,15 @@ This is a personal job-search assistant. It does not submit applications or make
 ## Get started
 
 1. Use an n8n instance that supports the exported node versions and install the official Firecrawl community package, `@mendable/n8n-nodes-firecrawl`. See the [Firecrawl node documentation](https://github.com/firecrawl/n8n-nodes-firecrawl).
-2. Create a Google Doc containing your résumé. Create one spreadsheet with tabs named `MatchedJobs` and `RejectedJobs`. Copy the header row from each [CSV template](examples/).
+2. Create a Google Doc containing your résumé. Create one spreadsheet with tabs named `MatchedJobs` and `RejectedJobs`.
 3. Download [jobstreet-ai-job-tracker.json](workflows/jobstreet-ai-job-tracker.json) and import it into a **new** n8n workflow using the workflow menu's JSON/file import option. See [n8n's import documentation](https://docs.n8n.io/build/manage-workflows/export-and-import.md).
 4. Select your Google Docs, Google Sheets, Firecrawl, and OpenAI credentials in the relevant nodes.
 5. Replace `YOUR_RESUME_DOCUMENT_ID` in `Get Resume`, and `YOUR_SPREADSHEET_ID` in all four Google Sheets nodes. Refresh the sheet columns if n8n requests it.
-6. Review the search URLs, model selections, and schedule. Both AI nodes use `gpt-5-mini` in this template; select an accessible model in your own account if needed.
+6. Review the search URLs, model selections, and schedule. Both AI nodes use `gpt-6-luna` in this template; select an accessible model in your own account if needed.
 7. Test manually with one search URL and a small set of jobs. Check both spreadsheet branches before activating the schedule.
 
 The export is inactive and contains no saved credentials or pinned execution data. It requires configuration before it can run. 
+
 ## How the scoring works
 
 The relevance prompt asks the model to compare evidence from the résumé with job requirements, including projects, internships, and transferable skills.
